@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.stationtraininc"
+    namespace = "com.cuarzopolar.cuarzocrono"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.example.stationtraininc"
+        applicationId = "com.cuarzopolar.cuarzocrono"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

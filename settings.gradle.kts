@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "StationTraininc"
+rootProject.name = "CuarzoCrono"
 include(":app")

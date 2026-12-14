@@ -1,0 +1,27 @@
+# NEXT_STEPS
+
+Goal: rebuild the Android app to match the iOS app 1.0 (`../cuarzo_crono_apple`, behavior spec in
+its `AI_CONTEXT.md`), then publish on Google Play. Android specifics: `AI_CONTEXT.md`.
+
+## Port of iOS 1.0
+- [x] A0. Repository setup: `NEXT_STEPS.md`, new `AI_CONTEXT.md`; package and application id
+  `com.cuarzopolar.cuarzocrono`, project "CuarzoCrono"; app name "Cuarzo Crono"; Cuarzito
+  adaptive icon; English + Spanish resources and per-app language config; always-dark theme
+  (Gradle JVM: 21; the V1 screens still show "Station Training" until A4–A6 replace them)
+- [ ] A1. Workout engine and plan (monotonic time, ready seconds, cues, skip back/forward, set
+  remaining, progress); unit tests ported from the iOS tests
+- [ ] A2. Data: settings (language, colors, ready, sound and tones) and workout library (Basic
+  always first, limits, unique names, next free name, JSON file with tolerant decoding and
+  backup of unreadable files); unit tests
+- [ ] A3. Proportional sizes: every size is a named fraction of the window's shorter side
+  (reference: smallest supported phone keeps the Material default sizes)
+- [ ] A4. Home (list, Basic first, new, duplicate, delete, limits), read-only detail, two-level
+  editor (simple level + "Customize exercises"), round and exercise screens; Compose UI tests
+- [ ] A5. Workout screen: ring, phase colors, tap to pause, ⏮ ▶ ⏭, end workout, drag the ring,
+  immersive, screen kept on, generated tones; UI tests
+- [ ] A6. Settings: language, colors, ready duration, sound and tones, Reset Basic, restore
+  defaults, support and privacy links
+- [ ] A7. Screenshots, Google Play listing (es/en), release build and signing
+
+## Later
+- Whatever the iOS app adds after 1.0 (rest between rounds, voice announcements…)

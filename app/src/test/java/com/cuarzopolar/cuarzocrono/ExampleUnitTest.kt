@@ -1,4 +1,4 @@
-package com.example.stationtraininc
+package com.cuarzopolar.cuarzocrono
 
 import org.junit.Test
 

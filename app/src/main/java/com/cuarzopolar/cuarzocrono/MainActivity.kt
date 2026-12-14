@@ -1,4 +1,4 @@
-package com.example.stationtraininc
+package com.cuarzopolar.cuarzocrono
 
 import android.content.Context
 import android.content.ContextWrapper
@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.NumberPicker
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.cuarzopolar.cuarzocrono.ui.theme.CuarzoCronoTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -33,7 +34,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            CuarzoCronoTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     AppNav()
                 }

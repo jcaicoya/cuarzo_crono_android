@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.StationTraininc" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Always dark, like the iOS app. Compose draws the screens; this covers the window and
+         the launch screen. -->
+    <style name="Theme.CuarzoCrono" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/black</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
+    </style>
 </resources>
