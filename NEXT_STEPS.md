@@ -19,8 +19,9 @@ its `AI_CONTEXT.md`), then publish on Google Play. Android specifics: `AI_CONTEX
   editor (simple level + "Customize exercises"), round and exercise screens; Compose UI tests
   (decided: editor full screen, long press for Duplicate/Delete, Move up/down instead of drag;
   V1 removed)
-- [ ] A5. Workout screen: ring, phase colors, tap to pause, ⏮ ▶ ⏭, end workout, drag the ring,
-  immersive, screen kept on, generated tones; UI tests
+- [x] A5. Workout screen: ring, phase colors, tap to pause, ⏮ ▶ ⏭, end workout, drag the ring,
+  immersive, screen kept on, generated tones; UI tests (tones on the media stream; rotation
+  handled by the activity so the workout and the editor keep their state)
 - [ ] A6. Settings: language, colors, ready duration, sound and tones, Reset Basic, restore
   defaults, support and privacy links
 - [ ] A7. Screenshots, Google Play listing (es/en), release build and signing

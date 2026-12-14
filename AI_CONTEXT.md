@@ -75,10 +75,13 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
   bar icons, `adjustResize`); every screen keeps clear of bars, cutout and keyboard itself
   (`AppScreen`: top bar, `LazyColumn` of sections, optional bottom bar). The top bar is ours,
   so its buttons are proportional too. Look: iOS dark grouped lists (`ui/theme/Color.kt`)
-  * `CuarzoCronoApp(library)`: theme, `ProvideScreenMetrics`, default text style, navigation
-    (`home`, `detail/{id}`, `editor/{id|new}`; `workout/{id}` and `settings` are placeholders
-    until A5/A6). Stores are created once in `AppDependencies` (`filesDir/workouts.json`,
-    SharedPreferences "settings") and passed in, so UI tests use throwaway storage
+  * `CuarzoCronoApp(library, settings, player)`: theme, `ProvideScreenMetrics`, default text
+    style, navigation (`home`, `detail/{id}`, `editor/{id|new}`, `workout/{id}`; `settings` is a
+    placeholder until A6). Stores and the tone player are created once in `AppDependencies`
+    (`filesDir/workouts.json`, SharedPreferences "settings", `BeepPlayer`) and passed in, so UI
+    tests use throwaway storage and `TonePlayer.Silent`
+  * The activity handles rotation itself (`configChanges`): screens keep their state (editor,
+    running workout) instead of being recreated
   * `HomeScreen`: ⚙︎ top right, centered title with Cuarzito, workouts (Basic first, "rounds ·
     exercises · total"), "New workout" (disabled with a footer at 10). **Long press** a row →
     menu Duplicate (not when full) / Delete (not Basic, confirmed)
@@ -88,16 +91,24 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
     `WorkoutEditor`. Simple level + "Customize exercises" (unfolded when the workout has
     customization; unfolding scrolls to it). Exercise screen: name with suggestions, own
     times (switch + −/+ in 5 s steps), Move up / Move down, Delete
+  * `workout/WorkoutScreen`: port of the iOS `WorkoutView` (same layout, `WorkoutLayout`
+    proportions and behavior). The engine is plain Kotlin: a main-thread `Handler` polls it every
+    50 ms and an `EngineState` version changes only when what it shows changes. Texts shrink to
+    fit like iOS `minimumScaleFactor` (`FittingText`, measured before drawing). Screen kept on,
+    system bars hidden (swipe shows them), auto-pause on `ON_STOP`, system Back = pause + "End
+    workout?". Ring handle: drag with a haptic tick per second; TalkBack adjusts it ±1 s
+  * Tones: `audio/ToneSynth` (same synthesis as iOS) + `BeepPlayer` (static `AudioTrack`s on a
+    private thread, media stream: sounds in silent mode, mixes with music, media volume)
   * Confirmations are centered `AlertDialog`s with Cancel (never popups anchored to a view)
   * Test tags follow the iOS accessibility identifiers (`workouts.*`, `detail.*`, `editor.*`,
-    `round.*`, `exercise.*`)
+    `round.*`, `exercise.*`, `workout.*`)
 * Tests: `app/src/test` (JUnit 4), ported from the iOS tests; `app/src/androidTest` Compose UI
   tests (`CuarzoCronoUiTest`, device or emulator)
 
 ## Current state
 
-Home, detail and editor are ported (A4). The workout screen (A5) and settings (A6) are still to
-come: Start and ⚙︎ open placeholders. The V1 code is gone.
+Home, detail, editor (A4) and the workout screen (A5) are ported. Settings (A6) are still to
+come: ⚙︎ opens a placeholder.
 
 ## Design Philosophy
 

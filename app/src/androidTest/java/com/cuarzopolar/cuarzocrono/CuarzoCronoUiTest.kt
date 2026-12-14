@@ -1,5 +1,6 @@
 package com.cuarzopolar.cuarzocrono
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
@@ -10,12 +11,16 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.cuarzopolar.cuarzocrono.audio.TonePlayer
 import com.cuarzopolar.cuarzocrono.model.Exercise
+import com.cuarzopolar.cuarzocrono.model.InMemoryStore
+import com.cuarzopolar.cuarzocrono.model.SettingsStore
 import com.cuarzopolar.cuarzocrono.model.Workout
 import com.cuarzopolar.cuarzocrono.model.WorkoutLibrary
 import com.cuarzopolar.cuarzocrono.ui.CuarzoCronoApp
@@ -27,7 +32,7 @@ import org.junit.runner.RunWith
 import java.io.File
 import java.util.UUID
 
-/** Key flows of Home, detail and editor, on throwaway storage. */
+/** Key flows of Home, detail, editor and workout, on throwaway storage and without sound. */
 @RunWith(AndroidJUnit4::class)
 class CuarzoCronoUiTest {
 
@@ -36,19 +41,22 @@ class CuarzoCronoUiTest {
 
     private lateinit var library: WorkoutLibrary
 
-    /** "Seeded": 2 rounds, 1 exercise "Squats", 3 s / 3 s. */
-    private fun launch(seed: Boolean = false, fill: Boolean = false) {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
+
+    /** "Seeded": 2 rounds, 1 exercise "Squats", 3 s / 3 s. [extra] is added after it. */
+    private fun launch(seed: Boolean = false, fill: Boolean = false, extra: Workout? = null) {
         library = WorkoutLibrary(File(File(context.cacheDir, "uiTest-${UUID.randomUUID()}"), "workouts.json"))
         if (seed) {
             library.add(Workout(name = "Seeded", defaultTraining = 3, defaultRest = 3, rounds = 2,
                                 baseSequence = listOf(Exercise(name = "Squats"))))
         }
+        extra?.let { library.add(it) }
         if (fill) {
             var number = 1
             while (library.canCreate) library.add(Workout(name = "Workout ${number++}", baseSequence = listOf(Exercise())))
         }
-        compose.setContent { CuarzoCronoApp(library) }
+        val settings = SettingsStore(InMemoryStore()).apply { update { it.copy(soundEnabled = false) } }
+        compose.setContent { CuarzoCronoApp(library, settings, TonePlayer.Silent) }
     }
 
     private fun tag(tag: String) = compose.onNodeWithTag(tag)
@@ -213,6 +221,84 @@ class CuarzoCronoUiTest {
         tag("editor.stations.value").assertTextEquals("2")
         tag("editor.stations.decrease").performClick() // unnamed: removed without asking
         tag("editor.stations.value").assertTextEquals("1")
+    }
+
+    // endregion
+
+    // region Workout
+
+    /** Opens [workout] (the only one besides Basic) and starts it. */
+    private fun startWorkout(workout: Workout) {
+        launch(extra = workout)
+        tag("workouts.row").performClick()
+        tag("detail.start").performClick()
+    }
+
+    /** 1 round, "Squats", 30 s / 30 s: long enough to act while it runs. */
+    private val longWorkout
+        get() = Workout(name = "Long", defaultTraining = 30, defaultRest = 30, rounds = 1,
+                        baseSequence = listOf(Exercise(name = "Squats")))
+
+    @Test
+    fun tapPausesAndResumeContinues() {
+        startWorkout(longWorkout)
+        tag("workout.phase").assertTextEquals(context.getString(R.string.phase_rest))
+        tag("workout.next").assertTextEquals(context.getString(R.string.next_exercise, "Squats"))
+        tag("workout.paused").assertDoesNotExist()
+        tag("workout.resume").assertDoesNotExist()
+
+        tag("workout.surface").performClick()
+        tag("workout.paused").assertExists()
+        tag("workout.stop").assertExists()
+
+        tag("workout.resume").performClick()
+        tag("workout.paused").assertDoesNotExist()
+        tag("workout.resume").assertDoesNotExist()
+    }
+
+    @Test
+    fun skipsMoveBetweenIntervals() {
+        startWorkout(longWorkout)
+        tag("workout.surface").performClick()
+
+        tag("workout.skipForward").performClick()
+        tag("workout.phase").assertTextEquals("SQUATS")
+        tag("workout.skipForward").assertIsNotEnabled() // last interval: ending is only with End
+
+        tag("workout.skipBack").performClick() // at the start of the training → previous rest
+        tag("workout.phase").assertTextEquals(context.getString(R.string.phase_rest))
+        tag("workout.countdown").assertTextEquals("30")
+        tag("workout.skipBack").assertIsNotEnabled() // start of the workout
+        tag("workout.paused").assertExists() // skips keep the paused state
+    }
+
+    @Test
+    fun ringSetsTheTimeLeftWhilePaused() {
+        startWorkout(longWorkout)
+        tag("workout.surface").performClick()
+        tag("workout.ring").performSemanticsAction(SemanticsActions.SetProgress) { it(10f) }
+        tag("workout.countdown").assertTextEquals("10")
+    }
+
+    @Test
+    fun endWorkoutAsksAndReturnsToDetail() {
+        startWorkout(longWorkout)
+        tag("workout.surface").performClick()
+        tag("workout.stop").performClick()
+        tag("workout.confirmStop").performClick()
+        tag("detail.start").assertExists()
+    }
+
+    @Test
+    fun finishedWorkoutShowsCompleteAndGoesBack() {
+        startWorkout(Workout(name = "Short", defaultTraining = 1, defaultRest = 1, rounds = 1,
+                             baseSequence = listOf(Exercise())))
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithTag("workout.finishedBack").fetchSemanticsNodes().isNotEmpty()
+        }
+        tag("workout.phase").assertTextEquals(context.getString(R.string.phase_finished))
+        tag("workout.finishedBack").performClick()
+        tag("detail.start").assertExists()
     }
 
     // endregion
