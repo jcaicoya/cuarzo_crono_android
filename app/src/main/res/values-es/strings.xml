@@ -18,7 +18,6 @@
     <string name="decrease">Reducir</string>
     <string name="increase">Aumentar</string>
     <string name="settings">Configuración</string>
-    <string name="coming_soon">Próximamente</string>
 
     <!-- Home -->
     <string name="new_workout">Nuevo entrenamiento</string>
@@ -105,4 +104,38 @@
     <string name="workout_complete_message">Has terminado %1$d ejercicios en %2$d rondas.</string>
     <string name="time_left">Tiempo restante</string>
     <string name="progress">Progreso</string>
+    <!-- Settings -->
+    <string name="language">Idioma</string>
+    <string name="language_system">Sistema</string>
+    <string name="colors">Colores</string>
+    <string name="color_ready">Listos</string>
+    <string name="color_training">Ejercicio</string>
+    <string name="color_finished">Final</string>
+    <string name="ready_duration">Duración de listos</string>
+    <string name="ready_footer">Últimos segundos de la espera, mostrados con el color de listos. Los pitidos de cuenta atrás suenan durante estos segundos al final de la espera y del ejercicio.</string>
+    <string name="sound">Sonido</string>
+    <string name="tone_countdown">Cuenta atrás</string>
+    <string name="tone_training_start">Inicio del ejercicio</string>
+    <string name="tone_rest_start">Inicio de la espera</string>
+    <string name="tone_finish">Fin del entrenamiento</string>
+    <string name="tone_none">Ninguno</string>
+    <string name="tone_short">Pitido corto</string>
+    <string name="tone_long">Pitido largo</string>
+    <string name="tone_high">Pitido agudo</string>
+    <string name="tone_low">Pitido grave</string>
+    <string name="tone_double">Pitido doble</string>
+    <string name="tone_chime">Campanilla</string>
+    <string name="basic_workout">Entrenamiento Básico</string>
+    <string name="reset_basic">Restablecer Básico</string>
+    <string name="reset_basic_footer">Vuelve a 3 rondas de 6 ejercicios, 45 s de ejercicio y 15 s de descanso.</string>
+    <string name="reset_basic_question">¿Restablecer el entrenamiento Básico?</string>
+    <string name="restore_defaults">Restaurar valores por defecto</string>
+    <string name="restore_defaults_footer">Tus entrenamientos no se modifican.</string>
+    <string name="restore_defaults_question">¿Restaurar todos los ajustes a sus valores por defecto?</string>
+    <string name="support">Soporte</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="ok">Aceptar</string>
+    <string name="hue">Tono</string>
+    <string name="saturation">Saturación</string>
+    <string name="brightness">Brillo</string>
 </resources>

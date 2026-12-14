@@ -76,8 +76,7 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
   (`AppScreen`: top bar, `LazyColumn` of sections, optional bottom bar). The top bar is ours,
   so its buttons are proportional too. Look: iOS dark grouped lists (`ui/theme/Color.kt`)
   * `CuarzoCronoApp(library, settings, player)`: theme, `ProvideScreenMetrics`, default text
-    style, navigation (`home`, `detail/{id}`, `editor/{id|new}`, `workout/{id}`; `settings` is a
-    placeholder until A6). Stores and the tone player are created once in `AppDependencies`
+    style, navigation (`home`, `detail/{id}`, `editor/{id|new}`, `workout/{id}`, `settings`). Stores and the tone player are created once in `AppDependencies`
     (`filesDir/workouts.json`, SharedPreferences "settings", `BeepPlayer`) and passed in, so UI
     tests use throwaway storage and `TonePlayer.Silent`
   * The activity handles rotation itself (`configChanges`): screens keep their state (editor,
@@ -99,16 +98,24 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
     workout?". Ring handle: drag with a haptic tick per second; TalkBack adjusts it ±1 s
   * Tones: `audio/ToneSynth` (same synthesis as iOS) + `BeepPlayer` (static `AudioTrack`s on a
     private thread, media stream: sounds in silent mode, mixes with music, media volume)
+  * `SettingsScreen`: the iOS sections (language, colors, ready duration, sound and tones,
+    Reset Basic, restore defaults, support and privacy links). Pickers are centered dialogs
+    (radio list; choosing a tone plays it). Colors: our own dialog (Android has no system
+    color picker) with a preset palette, hue / saturation / brightness sliders and a preview
+  * Language (`AppLocale`, `MainActivity`): Android 13+ uses the system per-app language
+    (`LocaleManager`; also in Android Settings › Apps), read into the setting at launch;
+    before 13 the activity wraps its context and recreates itself. Every change of the setting
+    (picker or Restore defaults) is applied; the same language does nothing
   * Confirmations are centered `AlertDialog`s with Cancel (never popups anchored to a view)
   * Test tags follow the iOS accessibility identifiers (`workouts.*`, `detail.*`, `editor.*`,
-    `round.*`, `exercise.*`, `workout.*`)
+    `round.*`, `exercise.*`, `workout.*`, `settings.*`)
 * Tests: `app/src/test` (JUnit 4), ported from the iOS tests; `app/src/androidTest` Compose UI
   tests (`CuarzoCronoUiTest`, device or emulator)
 
 ## Current state
 
-Home, detail, editor (A4) and the workout screen (A5) are ported. Settings (A6) are still to
-come: ⚙︎ opens a placeholder.
+Every screen of iOS 1.0 is ported (A4 Home, detail, editor; A5 workout; A6 settings). Next:
+screenshots and the Google Play listing (A7).
 
 ## Design Philosophy
 

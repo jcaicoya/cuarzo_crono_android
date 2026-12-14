@@ -1,26 +1,17 @@
 package com.cuarzopolar.cuarzocrono.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.cuarzopolar.cuarzocrono.R
 import com.cuarzopolar.cuarzocrono.audio.TonePlayer
 import com.cuarzopolar.cuarzocrono.model.SettingsStore
 import com.cuarzopolar.cuarzocrono.model.WorkoutLibrary
-import com.cuarzopolar.cuarzocrono.ui.components.AppScreen
-import com.cuarzopolar.cuarzocrono.ui.components.BarIconButton
-import com.cuarzopolar.cuarzocrono.ui.components.ScreenTitle
-import com.cuarzopolar.cuarzocrono.ui.components.SectionFooter
-import com.cuarzopolar.cuarzocrono.ui.components.TopBar
 import com.cuarzopolar.cuarzocrono.ui.editor.EditorFlow
 import com.cuarzopolar.cuarzocrono.ui.theme.CuarzoCronoTheme
 import com.cuarzopolar.cuarzocrono.ui.workout.WorkoutScreen
@@ -73,22 +64,6 @@ private fun AppNavigation(library: WorkoutLibrary, settings: SettingsStore, play
             val current = remember(id) { settings.settings }
             WorkoutScreen(plan, current, player, onStop = { nav.popBackStack() })
         }
-        // Built in the next step (A6).
-        composable("settings") { ComingSoon(stringResource(R.string.settings)) { nav.popBackStack() } }
-    }
-}
-
-/** Temporary screen for the parts still to port. */
-@Composable
-private fun ComingSoon(title: String, onBack: () -> Unit) {
-    AppScreen(
-        topBar = {
-            TopBar(leading = {
-                BarIconButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), "comingSoon.back", onBack)
-            })
-        },
-    ) {
-        item { ScreenTitle(title) }
-        item { SectionFooter(stringResource(R.string.coming_soon)) }
+        composable("settings") { SettingsScreen(settings, library, player, onBack = { nav.popBackStack() }) }
     }
 }

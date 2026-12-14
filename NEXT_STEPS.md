@@ -22,8 +22,9 @@ its `AI_CONTEXT.md`), then publish on Google Play. Android specifics: `AI_CONTEX
 - [x] A5. Workout screen: ring, phase colors, tap to pause, ⏮ ▶ ⏭, end workout, drag the ring,
   immersive, screen kept on, generated tones; UI tests (tones on the media stream; rotation
   handled by the activity so the workout and the editor keep their state)
-- [ ] A6. Settings: language, colors, ready duration, sound and tones, Reset Basic, restore
-  defaults, support and privacy links
+- [x] A6. Settings: language, colors, ready duration, sound and tones, Reset Basic, restore
+  defaults, support and privacy links (color picker: palette + hue/saturation/brightness
+  sliders; language: system per-app language on Android 13+)
 - [ ] A7. Screenshots, Google Play listing (es/en), release build and signing
 
 ## Later

@@ -18,7 +18,11 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.cuarzopolar.cuarzocrono.audio.TonePlayer
+import com.cuarzopolar.cuarzocrono.model.AppLanguage
+import com.cuarzopolar.cuarzocrono.model.AppSettings
 import com.cuarzopolar.cuarzocrono.model.Exercise
+import com.cuarzopolar.cuarzocrono.model.RgbColor
+import com.cuarzopolar.cuarzocrono.model.Tone
 import com.cuarzopolar.cuarzocrono.model.InMemoryStore
 import com.cuarzopolar.cuarzocrono.model.SettingsStore
 import com.cuarzopolar.cuarzocrono.model.Workout
@@ -32,7 +36,7 @@ import org.junit.runner.RunWith
 import java.io.File
 import java.util.UUID
 
-/** Key flows of Home, detail, editor and workout, on throwaway storage and without sound. */
+/** Key flows of Home, detail, editor, workout and settings, on throwaway storage and without sound. */
 @RunWith(AndroidJUnit4::class)
 class CuarzoCronoUiTest {
 
@@ -40,6 +44,7 @@ class CuarzoCronoUiTest {
     val compose = createComposeRule()
 
     private lateinit var library: WorkoutLibrary
+    private lateinit var settings: SettingsStore
 
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
@@ -55,7 +60,7 @@ class CuarzoCronoUiTest {
             var number = 1
             while (library.canCreate) library.add(Workout(name = "Workout ${number++}", baseSequence = listOf(Exercise())))
         }
-        val settings = SettingsStore(InMemoryStore()).apply { update { it.copy(soundEnabled = false) } }
+        settings = SettingsStore(InMemoryStore()).apply { update { it.copy(soundEnabled = false) } }
         compose.setContent { CuarzoCronoApp(library, settings, TonePlayer.Silent) }
     }
 
@@ -299,6 +304,96 @@ class CuarzoCronoUiTest {
         tag("workout.phase").assertTextEquals(context.getString(R.string.phase_finished))
         tag("workout.finishedBack").performClick()
         tag("detail.start").assertExists()
+    }
+
+    // endregion
+
+    // region Settings
+
+    private fun openSettings() {
+        launch()
+        tag("home.settings").performClick()
+        tag("screen.title").assertTextEquals(context.getString(R.string.settings))
+    }
+
+    @Test
+    fun readyDurationStaysInItsRange() {
+        openSettings()
+        scrollTo("settings.ready.value")
+        tag("settings.ready.value").assertTextEquals("3 s")
+        tag("settings.ready.increase").performClick()
+        tag("settings.ready.value").assertTextEquals("4 s")
+        assertEquals(4, settings.settings.readySeconds)
+        repeat(3) { tag("settings.ready.decrease").performClick() }
+        tag("settings.ready.value").assertTextEquals("1 s")
+        tag("settings.ready.decrease").assertIsNotEnabled()
+    }
+
+    @Test
+    fun soundOffDisablesTheTones() {
+        openSettings() // launched with sound off
+        scrollTo("settings.tone.countdown")
+        tag("settings.tone.countdown").assertIsNotEnabled()
+        tag("settings.sound.toggle").performClick()
+        assertTrue(settings.settings.soundEnabled)
+        tag("settings.tone.countdown").assertIsEnabled()
+    }
+
+    @Test
+    fun choosingAToneSavesIt() {
+        openSettings()
+        scrollTo("settings.sound.toggle")
+        tag("settings.sound.toggle").performClick()
+        scrollTo("settings.tone.finish")
+        tag("settings.tone.finish").performClick()
+        tag("settings.tone.finish.option.chime").performClick()
+        assertEquals(Tone.Chime, settings.settings.finishTone)
+        // Inside a tappable row, so it is merged into the row: look in the unmerged tree.
+        compose.onNodeWithTag("settings.tone.finish.value", useUnmergedTree = true)
+            .assertTextEquals(context.getString(R.string.tone_chime))
+    }
+
+    @Test
+    fun choosingALanguageSavesIt() {
+        openSettings()
+        tag("settings.language").performClick()
+        tag("settings.language.option.english").performClick()
+        assertEquals(AppLanguage.English, settings.settings.language)
+    }
+
+    @Test
+    fun paletteColorIsAppliedWithOk() {
+        openSettings()
+        tag("settings.color.rest").performClick()
+        tag("color.swatch.1E88E5").performClick()
+        tag("color.done").performClick()
+        assertEquals(RgbColor.hex(0x1E88E5).hex, settings.settings.restColor.hex)
+    }
+
+    @Test
+    fun resetBasicAsksFirst() {
+        launch()
+        library.update(library.basic.copy(rounds = 5))
+        tag("home.settings").performClick()
+        scrollTo("settings.resetBasic")
+        tag("settings.resetBasic").performClick()
+        assertEquals(5, library.basic.rounds) // until confirmed
+        tag("settings.confirmResetBasic").performClick()
+        compose.waitForIdle()
+        assertEquals(3, library.basic.rounds)
+    }
+
+    @Test
+    fun restoreDefaultsKeepsWorkouts() {
+        launch(seed = true)
+        settings.update { it.copy(readySeconds = 7, soundEnabled = true) }
+        tag("home.settings").performClick()
+        scrollTo("settings.restoreDefaults")
+        tag("settings.restoreDefaults").performClick()
+        tag("settings.confirmRestore").performClick()
+        compose.waitForIdle()
+        assertEquals(AppSettings(), settings.settings)
+        assertEquals(2, library.workouts.size)
     }
 
     // endregion

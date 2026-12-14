@@ -21,7 +21,6 @@
     <string name="decrease">Decrease</string>
     <string name="increase">Increase</string>
     <string name="settings">Settings</string>
-    <string name="coming_soon">Coming soon</string>
 
     <!-- Home -->
     <string name="new_workout">New workout</string>
@@ -108,4 +107,40 @@
     <string name="workout_complete_message">You finished %1$d exercises in %2$d rounds.</string>
     <string name="time_left">Time left</string>
     <string name="progress">Progress</string>
+    <!-- Settings -->
+    <string name="language">Language</string>
+    <string name="language_system">System</string>
+    <string name="colors">Colors</string>
+    <string name="color_ready">Ready</string>
+    <string name="color_training">Training</string>
+    <string name="color_finished">Finished</string>
+    <string name="ready_duration">Ready duration</string>
+    <string name="ready_footer">Last seconds of the rest phase, shown in the ready color. Countdown beeps sound during these seconds at the end of rest and exercise.</string>
+    <string name="sound">Sound</string>
+    <string name="tone_countdown">Countdown</string>
+    <string name="tone_training_start">Exercise start</string>
+    <string name="tone_rest_start">Rest start</string>
+    <string name="tone_finish">Workout end</string>
+    <string name="tone_none">None</string>
+    <string name="tone_short">Short beep</string>
+    <string name="tone_long">Long beep</string>
+    <string name="tone_high">High beep</string>
+    <string name="tone_low">Low beep</string>
+    <string name="tone_double">Double beep</string>
+    <string name="tone_chime">Chime</string>
+    <string name="basic_workout">Basic workout</string>
+    <string name="reset_basic">Reset Basic</string>
+    <string name="reset_basic_footer">Back to 3 rounds of 6 exercises, 45 s of exercise and 15 s of rest.</string>
+    <string name="reset_basic_question">Reset the Basic workout?</string>
+    <string name="restore_defaults">Restore defaults</string>
+    <string name="restore_defaults_footer">Your workouts are not changed.</string>
+    <string name="restore_defaults_question">Restore all settings to their default values?</string>
+    <string name="support">Support</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="ok">OK</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Brightness</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_english" translatable="false">English</string>
 </resources>
