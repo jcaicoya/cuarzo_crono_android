@@ -10,9 +10,9 @@ its `AI_CONTEXT.md`), then publish on Google Play. Android specifics: `AI_CONTEX
   (Gradle JVM: 21; the V1 screens still show "Station Training" until A4–A6 replace them)
 - [x] A1. Workout engine and plan (monotonic time, ready seconds, cues, skip back/forward, set
   remaining, progress); unit tests ported from the iOS tests
-- [ ] A2. Data: settings (language, colors, ready, sound and tones) and workout library (Basic
+- [x] A2. Data: settings (language, colors, ready, sound and tones) and workout library (Basic
   always first, limits, unique names, next free name, JSON file with tolerant decoding and
-  backup of unreadable files); unit tests
+  backup of unreadable files); unit tests; kotlinx.serialization added
 - [ ] A3. Proportional sizes: every size is a named fraction of the window's shorter side
   (reference: smallest supported phone keeps the Material default sizes)
 - [ ] A4. Home (list, Basic first, new, duplicate, delete, limits), read-only detail, two-level

@@ -40,7 +40,26 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
     core operation (`resume(now)`, `tick(now)`…); the overloads without `now` read the injected
     clock (`System.nanoTime` by default). It has no refresh loop: the workout screen polls
     `tick()` and reads the state
-* Tests: `app/src/test` (JUnit 4), ported one to one from the iOS tests
+* `model/`: plain Kotlin (Android only behind `KeyValueStore`), unit-tested on the JVM
+  * `Workout` / `Exercise`: same fields, defaults, limits (10 rounds, 20 exercises, 1 s … 10 min)
+    and JSON names as iOS; `plan()`, `limited()`, `hasCustomization`, `Workout.defaultBasic()`.
+    Ids are uppercase UUID strings
+  * `WorkoutLibrary`: same rules as iOS (Basic always first and never deleted, 10 workouts,
+    duplicate with next free name, reset Basic, unique names ignoring case/accents/spaces,
+    "Basic"/"Básico" reserved, exercise names for suggestions). File `workouts.json`, format v2,
+    the iOS format; written to a temporary file and renamed. Unreadable files and files from a
+    newer version are moved aside (`workouts-unreadable-<timestamp>.json`). Changes are
+    published in `workoutsFlow` (StateFlow) for Compose. No legacy quick-workout migration: the
+    Android V1 never persisted anything, so Basic always starts with the "Reset Basic" values
+  * `AppSettings` (language, colors, ready seconds, sound, tone per cue; iOS defaults and JSON
+    names) and `SettingsStore` (JSON under key `appSettings`, `settingsFlow`, `update { }`,
+    `resetSettings()`); `SharedPreferencesStore` in the app, `InMemoryStore` in tests
+  * `Tone` catalog (generated tones: frequency/duration segments), `ClockFormat`,
+    `DurationParts`, `NameSuggestions`
+  * JSON (kotlinx.serialization): missing keys → defaults, unknown keys and unknown enum values
+    ignored, out-of-range values clamped by `limited()`. Unlike iOS, a value of the wrong type
+    makes the whole file unreadable (then backed up / settings reset to defaults)
+* Tests: `app/src/test` (JUnit 4), ported from the iOS tests
 
 ## Current state
 
