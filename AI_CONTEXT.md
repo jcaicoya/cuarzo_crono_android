@@ -59,6 +59,15 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
   * JSON (kotlinx.serialization): missing keys → defaults, unknown keys and unknown enum values
     ignored, out-of-range values clamped by `limited()`. Unlike iOS, a value of the wrong type
     makes the whole file unreadable (then backed up / settings reset to defaults)
+* `ui/Proportions.kt`: **every size is a named fraction of the window's shorter side; no
+  literal sizes in screens.** `Proportion` has the same names and fractions as the iOS table, so
+  both apps look the same (on a 360 dp phone body text is ≈ 16.3 dp, close to Material).
+  `WorkoutLayout` holds the ring-relative values. `ProvideScreenMetrics` measures the window
+  once at the root (`BoxWithConstraints`; the activity must draw edge to edge so it gets the
+  whole window and rotation or the keyboard change nothing) and provides `LocalMetrics`;
+  `LocalMetrics.current(Proportion.X)` gives a Dp and `textSize(Proportion.X)` a text size that
+  ignores the system font scale (as on iOS). System controls (dialogs, keyboard, switches) keep
+  their own sizes
 * Tests: `app/src/test` (JUnit 4), ported from the iOS tests
 
 ## Current state
