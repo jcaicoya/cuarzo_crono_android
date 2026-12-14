@@ -30,6 +30,18 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
 * Android Studio (bundled JBR); the user owns builds, tests and installs
 * Every step adds its tests (unit tests for the logic, Compose UI tests for the flows)
 
+## Architecture (as ported so far)
+
+* `engine/`: plain Kotlin, no Android dependencies, unit-tested on the JVM
+  * `WorkoutPlan`: flat list of `Interval`s (rest/training, duration, round, station, stations
+    in round, exercise name); `WorkoutPlan.uniform(...)` builds the unnamed same-times plan
+  * `WorkoutEngine`: same behavior as the iOS engine (ready seconds, cues, skip ⏮/⏭, set
+    remaining, totals, progress). Time is a monotonic instant in nanoseconds passed to every
+    core operation (`resume(now)`, `tick(now)`…); the overloads without `now` read the injected
+    clock (`System.nanoTime` by default). It has no refresh loop: the workout screen polls
+    `tick()` and reads the state
+* Tests: `app/src/test` (JUnit 4), ported one to one from the iOS tests
+
 ## Current state
 
 The code is still the original V1 (one `MainActivity.kt`: wheels setup → workout with colors and
