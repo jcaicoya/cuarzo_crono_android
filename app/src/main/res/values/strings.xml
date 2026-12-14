@@ -2,4 +2,90 @@
 <resources>
     <!-- Brand name: the same in every language. -->
     <string name="app_name" translatable="false">Cuarzo Crono</string>
+
+    <!-- Names -->
+    <string name="basic">Basic</string>
+    <string name="workout_default_name">Workout</string>
+    <string name="untitled_workout">Untitled workout</string>
+    <string name="unnamed_exercise">Unnamed exercise</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="duplicate">Duplicate</string>
+    <string name="discard">Discard</string>
+    <string name="remove">Remove</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
+    <string name="settings">Settings</string>
+    <string name="coming_soon">Coming soon</string>
+
+    <!-- Home -->
+    <string name="new_workout">New workout</string>
+    <string name="customized">customized</string>
+    <plurals name="rounds_count">
+        <item quantity="one">%d round</item>
+        <item quantity="other">%d rounds</item>
+    </plurals>
+    <plurals name="exercises_count">
+        <item quantity="one">%d exercise</item>
+        <item quantity="other">%d exercises</item>
+    </plurals>
+    <string name="workouts_limit">You can have up to %1$d workouts. Delete one to create another.</string>
+    <string name="delete_workout_question">Delete this workout?</string>
+
+    <!-- Detail -->
+    <string name="start">Start</string>
+    <string name="rounds">Rounds</string>
+    <string name="exercises">Exercises</string>
+    <string name="exercise_time">Exercise time</string>
+    <string name="rest_time">Rest time</string>
+    <string name="total_time">Total time</string>
+    <string name="customized_rounds_note">Customized rounds keep their own exercises.</string>
+
+    <!-- Editor -->
+    <string name="name">Name</string>
+    <string name="workout_name">Workout name</string>
+    <string name="name_taken">This name is already used.</string>
+    <string name="library_full">You\'ve reached the limit of %1$d workouts.</string>
+    <string name="name_left_empty">Left empty, it gets a name when saved.</string>
+    <string name="rounds_limit">Up to %1$d rounds.</string>
+    <string name="exercises_limit">Up to %1$d exercises per round.</string>
+    <string name="customize_exercises">Customize exercises</string>
+    <string name="customize_exercises_footer">Exercise names, their own times and rounds with different exercises.</string>
+    <string name="expanded">Expanded</string>
+    <string name="collapsed">Collapsed</string>
+    <string name="repeated_in_every_round">Repeated in every round, unless the round is customized.</string>
+    <string name="add_exercise">Add exercise</string>
+    <string name="round_n">Round %1$d</string>
+    <string name="custom">Custom</string>
+    <string name="same_as_base">Same as base</string>
+    <string name="discard_changes_question">Discard changes?</string>
+    <string name="discard_changes">Discard changes</string>
+    <string name="custom_rounds_discarded">Customized rounds beyond the new number of rounds will be discarded.</string>
+    <string name="remove_named_question">Remove “%1$s”?</string>
+
+    <!-- Round -->
+    <string name="round_uses_base">This round uses the base sequence.</string>
+    <string name="customize_round">Customize this round</string>
+    <string name="customize_round_footer">Copies the base sequence so this round can be edited on its own.</string>
+    <string name="reset_to_base">Reset to base sequence</string>
+    <string name="reset_round_question">Discard this round\'s changes and use the base sequence?</string>
+
+    <!-- Exercise -->
+    <string name="exercise_name">Exercise name</string>
+    <string name="exercise">Exercise</string>
+    <string name="rest">Rest</string>
+    <string name="own_exercise_time">Own exercise time</string>
+    <string name="own_rest_time">Own rest time</string>
+    <string name="own_exercise_footer">Otherwise the workout default is used (%1$s).</string>
+    <string name="own_rest_footer">Rest shown before this exercise. Otherwise the workout default is used (%1$s).</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="delete_exercise">Delete exercise</string>
+    <string name="delete_exercise_question">Delete this exercise?</string>
+    <string name="exercise_not_found">Exercise not found</string>
 </resources>

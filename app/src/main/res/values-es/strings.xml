@@ -1,3 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Names -->
+    <string name="basic">Básico</string>
+    <string name="workout_default_name">Entrenamiento</string>
+    <string name="untitled_workout">Entrenamiento sin nombre</string>
+    <string name="unnamed_exercise">Ejercicio sin nombre</string>
+
+    <!-- Common -->
+    <string name="back">Volver</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Guardar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Borrar</string>
+    <string name="duplicate">Duplicar</string>
+    <string name="discard">Descartar</string>
+    <string name="remove">Quitar</string>
+    <string name="decrease">Reducir</string>
+    <string name="increase">Aumentar</string>
+    <string name="settings">Configuración</string>
+    <string name="coming_soon">Próximamente</string>
+
+    <!-- Home -->
+    <string name="new_workout">Nuevo entrenamiento</string>
+    <string name="customized">personalizadas</string>
+    <plurals name="rounds_count">
+        <item quantity="one">%d ronda</item>
+        <item quantity="other">%d rondas</item>
+    </plurals>
+    <plurals name="exercises_count">
+        <item quantity="one">%d ejercicio</item>
+        <item quantity="other">%d ejercicios</item>
+    </plurals>
+    <string name="workouts_limit">Puedes tener hasta %1$d entrenamientos. Borra uno para crear otro.</string>
+    <string name="delete_workout_question">¿Borrar este entrenamiento?</string>
+
+    <!-- Detail -->
+    <string name="start">Empezar</string>
+    <string name="rounds">Rondas</string>
+    <string name="exercises">Ejercicios</string>
+    <string name="exercise_time">Tiempo de ejercicio</string>
+    <string name="rest_time">Tiempo de espera</string>
+    <string name="total_time">Tiempo total</string>
+    <string name="customized_rounds_note">Las rondas personalizadas mantienen sus propios ejercicios.</string>
+
+    <!-- Editor -->
+    <string name="name">Nombre</string>
+    <string name="workout_name">Nombre del entrenamiento</string>
+    <string name="name_taken">Este nombre ya está en uso.</string>
+    <string name="library_full">Has llegado al máximo de %1$d entrenamientos.</string>
+    <string name="name_left_empty">Si lo dejas vacío, recibe un nombre al guardar.</string>
+    <string name="rounds_limit">Máximo %1$d rondas.</string>
+    <string name="exercises_limit">Máximo %1$d ejercicios por ronda.</string>
+    <string name="customize_exercises">Personalizar ejercicios</string>
+    <string name="customize_exercises_footer">Nombres de los ejercicios, sus propios tiempos y rondas con ejercicios distintos.</string>
+    <string name="expanded">Desplegado</string>
+    <string name="collapsed">Plegado</string>
+    <string name="repeated_in_every_round">Se repite en todas las rondas, salvo en las personalizadas.</string>
+    <string name="add_exercise">Añadir ejercicio</string>
+    <string name="round_n">Ronda %1$d</string>
+    <string name="custom">Personalizada</string>
+    <string name="same_as_base">Igual que la base</string>
+    <string name="discard_changes_question">¿Descartar los cambios?</string>
+    <string name="discard_changes">Descartar cambios</string>
+    <string name="custom_rounds_discarded">Se descartarán las rondas personalizadas que queden fuera del nuevo número de rondas.</string>
+    <string name="remove_named_question">¿Quitar «%1$s»?</string>
+
+    <!-- Round -->
+    <string name="round_uses_base">Esta ronda usa la secuencia base.</string>
+    <string name="customize_round">Personalizar esta ronda</string>
+    <string name="customize_round_footer">Copia la secuencia base para poder editar esta ronda por separado.</string>
+    <string name="reset_to_base">Volver a la secuencia base</string>
+    <string name="reset_round_question">¿Descartar los cambios de esta ronda y usar la secuencia base?</string>
+
+    <!-- Exercise -->
+    <string name="exercise_name">Nombre del ejercicio</string>
+    <string name="exercise">Ejercicio</string>
+    <string name="rest">Espera</string>
+    <string name="own_exercise_time">Tiempo de ejercicio propio</string>
+    <string name="own_rest_time">Tiempo de espera propio</string>
+    <string name="own_exercise_footer">Si no, se usa el tiempo por defecto del entrenamiento (%1$s).</string>
+    <string name="own_rest_footer">Espera antes de este ejercicio. Si no, se usa el tiempo por defecto del entrenamiento (%1$s).</string>
+    <string name="move_up">Subir</string>
+    <string name="move_down">Bajar</string>
+    <string name="delete_exercise">Borrar ejercicio</string>
+    <string name="delete_exercise_question">¿Borrar este ejercicio?</string>
+    <string name="exercise_not_found">Ejercicio no encontrado</string>
 </resources>

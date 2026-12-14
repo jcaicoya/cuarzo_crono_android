@@ -68,13 +68,36 @@ and the decisions taken while porting. When both disagree on behavior, ask befor
   `LocalMetrics.current(Proportion.X)` gives a Dp and `textSize(Proportion.X)` a text size that
   ignores the system font scale (as on iOS). System controls (dialogs, keyboard, switches) keep
   their own sizes
-* Tests: `app/src/test` (JUnit 4), ported from the iOS tests
+* `model/WorkoutEditor`: the iOS editor logic (two levels, save validation and automatic
+  names, rounds/customized rounds, exercises, limits). Instead of drag and drop, exercises move
+  one place up or down (`canMove` / `move`). `hasChanges` ignores exercise ids
+* Screens (`ui/`), Compose, single activity drawing edge to edge (`MainActivity`, light system
+  bar icons, `adjustResize`); every screen keeps clear of bars, cutout and keyboard itself
+  (`AppScreen`: top bar, `LazyColumn` of sections, optional bottom bar). The top bar is ours,
+  so its buttons are proportional too. Look: iOS dark grouped lists (`ui/theme/Color.kt`)
+  * `CuarzoCronoApp(library)`: theme, `ProvideScreenMetrics`, default text style, navigation
+    (`home`, `detail/{id}`, `editor/{id|new}`; `workout/{id}` and `settings` are placeholders
+    until A5/A6). Stores are created once in `AppDependencies` (`filesDir/workouts.json`,
+    SharedPreferences "settings") and passed in, so UI tests use throwaway storage
+  * `HomeScreen`: ⚙︎ top right, centered title with Cuarzito, workouts (Basic first, "rounds ·
+    exercises · total"), "New workout" (disabled with a footer at 10). **Long press** a row →
+    menu Duplicate (not when full) / Delete (not Basic, confirmed)
+  * `DetailScreen`: read-only summary, exercises when customized, Edit, Start (bottom bar)
+  * `editor/EditorFlow`: **full screen** (✕ Cancel / Save; system Back = Cancel, asks when there
+    are changes), its own nested navigation for the round and exercise screens on one
+    `WorkoutEditor`. Simple level + "Customize exercises" (unfolded when the workout has
+    customization; unfolding scrolls to it). Exercise screen: name with suggestions, own
+    times (switch + −/+ in 5 s steps), Move up / Move down, Delete
+  * Confirmations are centered `AlertDialog`s with Cancel (never popups anchored to a view)
+  * Test tags follow the iOS accessibility identifiers (`workouts.*`, `detail.*`, `editor.*`,
+    `round.*`, `exercise.*`)
+* Tests: `app/src/test` (JUnit 4), ported from the iOS tests; `app/src/androidTest` Compose UI
+  tests (`CuarzoCronoUiTest`, device or emulator)
 
 ## Current state
 
-The code is still the original V1 (one `MainActivity.kt`: wheels setup → workout with colors and
-beeps, no persistence) while the port goes step by step (see `NEXT_STEPS.md`). V1 pieces are
-replaced as each step lands.
+Home, detail and editor are ported (A4). The workout screen (A5) and settings (A6) are still to
+come: Start and ⚙︎ open placeholders. The V1 code is gone.
 
 ## Design Philosophy
 
