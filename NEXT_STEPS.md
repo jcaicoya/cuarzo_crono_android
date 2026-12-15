@@ -26,6 +26,22 @@ its `AI_CONTEXT.md`), then publish on Google Play. Android specifics: `AI_CONTEX
   defaults, support and privacy links (color picker: palette + hue/saturation/brightness
   sliders; language: system per-app language on Android 13+)
 - [ ] A7. Screenshots, Google Play listing (es/en), release build and signing
+  - [x] Play Console personal developer account created (2026-12-14, brand's Google
+    account, developer name "Cuarzo Polar", website https://cuarzopolar.es)
+  - [x] Identity and contact phone verified (2026-12-15); device verification not requested
+  - [ ] Release build: R8, version 1.0 (1); upload key created by the user (kept outside the
+    repository), Play App Signing
+  - [ ] Screenshots (`ScreenshotTest`, iOS sample workouts, es/en): phone 1080 × 1920 and 10"
+    tablet emulators; Play rejects images longer than twice their width
+  - [ ] Icon 512 × 512 and feature graphic 1024 × 500
+  - [x] Listing texts in `tienda/FICHA.md` (es/en, from the iOS listing)
+  - [x] Play Console: app created, declarations completed (answers in `tienda/FICHA.md`),
+    store settings (2026-12-15)
+  - [ ] Play Console: paste the listing texts (es-ES, en-US) and upload the graphics; choose
+    the countries when creating the closed test
+  - [ ] Closed test with at least 12 testers for 14 days (new personal account), then apply
+    for production access and publish
+  - [ ] Website: add the Google Play link on cuarzopolar.es
 
 ## Later
 - Whatever the iOS app adds after 1.0 (rest between rounds, voice announcements…)
